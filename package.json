@@ -1,0 +1,15 @@
+{
+  "name": "hexanova",
+  "version": "0.1.0",
+  "description": "Close the lid. Your agent keeps working. Holds a sleep lock while an AI coding agent works, then puts your power settings back.",
+  "type": "module",
+  "bin": { "hexanova": "bin/hexanova.js" },
+  "files": ["bin", "src"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/agents.test.js test/cli.test.js test/platform.test.js test/policy.test.js" },
+  "keywords": ["claude-code", "ai-agent", "sleep", "lid", "laptop", "caffeinate"],
+  "homepage": "https://hexanova.cloud",
+  "repository": { "type": "git", "url": "git+https://github.com/Hexanova-CLI/Hexanova-CLI.git" },
+  "bugs": "https://github.com/Hexanova-CLI/Hexanova-CLI/issues",
+  "license": "MIT"
+}

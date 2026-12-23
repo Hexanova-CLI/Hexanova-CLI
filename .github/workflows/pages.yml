@@ -1,0 +1,40 @@
+# Optional: publishes web/ to GitHub Pages. The live site is hexanova.cloud, so this runs only by hand.
+# Turn Pages on first: Settings > Pages > Source > GitHub Actions.
+name: Pages
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+        env:
+          NEXT_PUBLIC_REPO_URL: https://github.com/${{ github.repository }}
+          NEXT_PUBLIC_SITE_URL: ${{ steps.pages.outputs.base_url }}
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_NPM_PUBLISHED: ${{ vars.NPM_PUBLISHED }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/out
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,53 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+
+const NAV = [['Try it', '#try-it'], ['One night', '#night'], ['How it works', '#how-it-works'], ['Safety', '#safety'], ['Support', '#support'], ['FAQ', '#faq']];
+
+export function Mark() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true" className="size-8">
+      <path d="M16 2 28 9v14l-12 7L4 23V9z" fill="var(--lime)" stroke="#fff" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M9 14q3 3.500 6 0M17 14q3 3.500 6 0" stroke="var(--ink)" strokeWidth="2.500" strokeLinecap="round" fill="none" />
+      <path d="M14.500 20h3" stroke="var(--ink)" strokeWidth="2.500" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, [open]);
+
+  return (
+    <header className="on-dark sticky top-0 z-40 bg-foreground text-white lg:bg-transparent">
+      <div aria-hidden="true" className="progress absolute inset-x-0 top-0 z-10 h-1.5 bg-lime" />
+      <div className="mx-auto flex h-18 max-w-[90rem] items-center justify-between gap-4 px-6">
+        <a href="#main" className="bar flex min-h-12 items-center gap-2.5 font-display text-lg lg:px-4"><Mark />HEXANOVA</a>
+        <nav
+          id="site-nav"
+          aria-label="Main"
+          className={cn('bar lg:static lg:flex lg:flex-row lg:px-3', open ? 'absolute inset-x-0 top-18 flex flex-col border-t-2 border-white/20 bg-foreground p-4 lg:bg-transparent lg:p-0' : 'hidden')}
+        >
+          {NAV.map(([label, href]) => (
+            <a key={href} href={href} onClick={() => setOpen(false)} className="navlink flex min-h-12 items-center px-4 font-extrabold">{label}</a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-4">
+          <Button asChild className="min-h-11 px-5"><a href="#install">Install</a></Button>
+          <Button variant="outline" className="min-h-11 w-11 px-0 lg:hidden" aria-expanded={open} aria-controls="site-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </Button>
+        </div>
+      </div>
+    </header>
+  );
+}
