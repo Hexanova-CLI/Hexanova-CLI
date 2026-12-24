@@ -42,13 +42,23 @@ You need [Node.js](https://nodejs.org) 20 or newer. Install HEXANOVA from npm:
 
 ```sh
 npm install -g @hexanova/cli
+hexanova
+```
+
+That opens the full-screen menu. **Start setup** checks your computer, lets you pick an agent and your limits, and changes nothing until you confirm on the last page.
+
+<div align="center"><img src="assets/opening.gif" alt="The pixel-art opening of HEXANOVA: light draws a hexagon that becomes the helmet of a small night guard, a sleeping city appears, the guard dozes off on a closed laptop, and setup ends with a level-clear celebration." width="760"></div>
+
+Prefer plain commands, or writing a script?
+
+```sh
 hexanova doctor
-hexanova setup claude-code
+hexanova setup claude-code --plain
 ```
 
 With Git installed, you can also install straight from this repository: `npm install -g git+https://github.com/Hexanova-CLI/Hexanova-CLI.git`.
 
-`doctor` checks that your computer is supported. `setup` adds the Claude Code hooks; restart open sessions afterwards. On macOS, also run `hexanova permit` once. See [Permissions](#permissions).
+`doctor` checks that your computer is supported. `setup` adds the Claude Code hooks: restart open sessions afterwards. On macOS, also run `hexanova permit` once. See [Permissions](#permissions).
 
 Using another agent? Wrap its command:
 
@@ -62,7 +72,8 @@ Want to look around first? Set `HEXANOVA_DRY_RUN=1` to try everything without ch
 
 | Command | What it does |
 | --- | --- |
-| `hexanova setup claude-code` | Adds hooks, so every Claude Code task holds the lock |
+| `hexanova` | Opens the full-screen menu: setup, a live view of the lock, limits and checks |
+| `hexanova setup claude-code` | Adds hooks, so every Claude Code task holds the lock. Add `--plain` for text only |
 | `hexanova run -- codex` | Holds the lock while any command runs |
 | `hexanova status` | Shows whether the lock is on, and why |
 | `hexanova off` | Releases the lock now |
@@ -70,6 +81,8 @@ Want to look around first? Set `HEXANOVA_DRY_RUN=1` to try everything without ch
 | `hexanova config maxHours 4` | Releases the lock after 4 hours (default 8) |
 | `hexanova doctor` | Checks that this computer is supported |
 | `hexanova uninstall` | Restores settings, then removes hooks and saved state |
+
+The full-screen view needs a terminal with 256 colors or more and at least 72 x 24 characters. Everywhere else, including pipes and CI, HEXANOVA prints plain text. Press `M` to turn motion off, or set `HEXANOVA_STILL=1`. `HEXANOVA_PLAIN=1` always gives you plain text.
 
 To remove it completely, run `hexanova uninstall` first and `npm uninstall -g @hexanova/cli` second. In the other order, the hooks stay behind.
 

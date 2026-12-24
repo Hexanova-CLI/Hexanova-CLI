@@ -11,6 +11,7 @@ import { HOME, LIMITS, endSession, getSession, listSessions, log, readConfig, sa
 
 const HELP = `HEXANOVA keeps your laptop awake while an AI coding agent works.
 
+  hexanova                       Open the full-screen menu
   hexanova setup claude-code     Add hooks, so every Claude Code task holds the lock
   hexanova run -- <command>      Hold the lock while any command runs
   hexanova status [--json]       Show whether the lock is on, and why
@@ -21,6 +22,7 @@ const HELP = `HEXANOVA keeps your laptop awake while an AI coding agent works.
   hexanova remove claude-code    Remove the hooks
   hexanova uninstall             Restore settings, then remove hooks and saved state
 
+Add --plain to "setup", or set HEXANOVA_PLAIN=1, to use text only. HEXANOVA_STILL=1 turns motion off.
 Do not put a working laptop in a bag. It cannot cool down there.`;
 
 const say = (text) => console.log(text);
@@ -78,13 +80,17 @@ async function runCommand(argv) {
   });
 }
 
-function status(json) {
-  recoverInBackground();
+function currentState() {
   const guard = runningGuard();
-  const state = {
+  return {
     awake: Boolean(guard?.awake), lid: guard?.lid ?? null, note: guard?.note ?? null, guardPid: guard?.pid ?? null,
     sessions: listSessions(), config: readConfig(),
   };
+}
+
+function status(json) {
+  recoverInBackground();
+  const state = currentState();
   if (json) return say(JSON.stringify(state, null, 2));
   say(state.awake ? `Awake. ${state.lid ? 'You can close the lid.' : 'Keep the lid open.'}` : 'Not holding a lock. Your normal sleep settings apply.');
   if (state.note) say(state.note);
@@ -100,10 +106,11 @@ async function off() {
   await recover('off');
 }
 
-async function doctor() {
+/** Reports each finding as it is known. Resolves to false when HEXANOVA cannot work here. */
+async function checkComputer(report) {
   let ok = true;
-  const check = (pass, text) => { ok &&= pass; say(`${pass ? 'ok   ' : 'FAIL '} ${text}`); };
-  const info = (text) => say(`info  ${text}`);
+  const check = (pass, text) => { ok &&= pass; report({ kind: pass ? 'ok' : 'fail', text }); };
+  const info = (text) => report({ kind: 'info', text });
   check(true, `Node ${process.versions.node} on ${process.platform}`);
   try {
     const backend = createBackend();
@@ -117,7 +124,28 @@ async function doctor() {
     check(false, error.message);
   }
   for (const a of agents) info(`${a.name} hooks: ${a.installed() ? 'installed' : `not installed ("hexanova setup ${a.id}")`}`);
-  return ok ? 0 : 1;
+  return ok;
+}
+
+async function doctor() {
+  const label = { ok: 'ok   ', fail: 'FAIL ', info: 'info ' };
+  return (await checkComputer(({ kind, text }) => say(`${label[kind]} ${text}`))) ? 0 : 1;
+}
+
+/** The full-screen interface. Returns false when this terminal cannot show it. */
+async function openInterface(start) {
+  const { canPlay, play } = await import('./ui/app.js');
+  if (!canPlay()) return false;
+  recoverInBackground();
+  const app = await play({
+    start,
+    actions: {
+      agents, limits: LIMITS, readConfig, setConfig, off, now: Date.now, state: currentState,
+      check: checkComputer, battery: async () => createBackend().battery(),
+    },
+  });
+  app.summary.forEach(say); // The full-screen view leaves no trace, so repeat what changed.
+  return true;
 }
 
 const sudo = (...args) => {
@@ -156,7 +184,11 @@ function config([key, value]) {
   for (const [name, current] of Object.entries(readConfig())) say(`${name}  ${current}${LIMITS[name].unit}`);
 }
 
-export async function main([command = 'help', ...args]) {
+export async function main([command, ...args]) {
+  if (!command) {
+    if (!(await openInterface('menu'))) say(HELP);
+    return 0;
+  }
   switch (command) {
     case 'hook': await hook(args[0]); return 0;
     case 'guard': await guardMain(); return 0;
@@ -168,7 +200,11 @@ export async function main([command = 'help', ...args]) {
     case 'doctor': return doctor();
     case 'permit': permit(); return 0;
     case 'setup': {
-      const agent = findAgent(args[0]);
+      const plain = args.includes('--plain');
+      const [id] = args.filter((a) => a !== '--plain');
+      if (id) findAgent(id);
+      if (!plain && (await openInterface('check'))) return 0;
+      const agent = findAgent(id);
       agent.install();
       say(`${agent.name} hooks added to ${agent.file}. Restart open sessions to use them.`);
       return 0;
