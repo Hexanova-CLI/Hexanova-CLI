@@ -10,7 +10,7 @@
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-c6f53b?labelColor=100b1f)](package.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c6f53b?labelColor=100b1f)](LICENSE)
 
-**[Website](https://hexanova.cloud)** &nbsp;·&nbsp; **[Install](#install)** &nbsp;·&nbsp; **[How it works](#how-it-works)** &nbsp;·&nbsp; **[Support](#support)** &nbsp;·&nbsp; **[Robinhood Chain](#robinhood-chain)**
+**[Website](https://hexanova.cloud)** &nbsp;·&nbsp; **[Docs](https://hexanova.cloud/docs/)** &nbsp;·&nbsp; **[Install](#install)** &nbsp;·&nbsp; **[How it works](#how-it-works)** &nbsp;·&nbsp; **[Support](#support)** &nbsp;·&nbsp; **[Robinhood Chain](#robinhood-chain)**
 
 </div>
 
@@ -78,6 +78,8 @@ hexanova run -- codex
 Want to look around first? Set `HEXANOVA_DRY_RUN=1` to try everything without changing a power setting.
 
 ## Commands
+
+The [docs](https://hexanova.cloud/docs/) explain each command, the settings and common problems.
 
 | Command | What it does |
 | --- | --- |

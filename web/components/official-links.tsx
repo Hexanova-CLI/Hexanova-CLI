@@ -79,7 +79,7 @@ export function OfficialLinks() {
     <>
       <p className="mt-2 max-w-[62ch] text-[#d8cff2]">
         {known && (known.launched ? 'HEXANOVA has launched on Robinhood Chain. ' : 'HEXANOVA is planned to launch on Robinhood Chain. It has not launched yet. ')}
-        This page is the only place that publishes the contract address and the X account, so treat any other source as fake.
+        This website is the only place that publishes the contract address and the X account, so treat any other source as fake.
       </p>
       <noscript><p className="mt-3 font-bold text-lime">Turn on JavaScript to see the contract address and the X account.</p></noscript>
       <dl className="mt-5 grid items-center gap-x-10 gap-y-3 sm:grid-cols-[auto_1fr]">

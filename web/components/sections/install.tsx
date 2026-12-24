@@ -2,24 +2,16 @@
 
 import { useEffect, useState } from 'react';
 import { CommandLine } from '@/components/command-line';
-import { InstallCommand } from '@/components/install-command';
+import { InstallCommand, forOs } from '@/components/install-command';
 import { Art, Slash } from '@/components/paper';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { detectOs, type Os } from '@/lib/os';
 
-type Os = 'macos' | 'windows' | 'linux';
 const SYSTEMS: { id: Os; name: string }[] = [
   { id: 'macos', name: 'macOS' },
   { id: 'windows', name: 'Windows' },
   { id: 'linux', name: 'Linux' },
 ];
-
-function detect(): Os | null {
-  const ua = navigator.userAgent;
-  if (/iPhone|iPad|Android/i.test(ua)) return null; // Nothing to install on a phone, so make no claim.
-  if (/Windows/i.test(ua)) return 'windows';
-  if (/Mac/i.test(ua)) return 'macos';
-  return /Linux|X11/i.test(ua) ? 'linux' : null;
-}
 
 function Step({ title, note, children }: { title: string; note?: string; children: React.ReactNode }) {
   return (
@@ -35,7 +27,7 @@ export function Install() {
   const [detected, setDetected] = useState<Os | null>(null);
 
   useEffect(() => {
-    const found = detect();
+    const found = detectOs();
     if (!found) return;
     setDetected(found);
     setOs(found);
@@ -46,7 +38,7 @@ export function Install() {
       <div className="shell">
         <div className="max-w-3xl">
           <h2>Set it up before<br /><Slash>tonight&rsquo;s long task</Slash></h2>
-          <p className="mt-6 text-lg font-bold">You need Node 20 or newer. HEXANOVA has no other dependencies.</p>
+          <p className="mt-6 text-lg font-bold">You need Node 20 or newer. HEXANOVA has no other dependencies. The <a href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ''}/docs/`} className="underline decoration-2 underline-offset-4 hover:decoration-4">docs</a> cover the rest.</p>
         </div>
 
         <div className="mt-10 grid items-end gap-x-8 lg:grid-cols-[1fr_24rem]">
@@ -61,7 +53,7 @@ export function Install() {
           {SYSTEMS.map(({ id }) => (
             <TabsContent key={id} value={id} className="panel p-4 sm:p-6">
               <ol>
-                <Step title="Install the command"><InstallCommand /></Step>
+                <Step title="Install the command"><InstallCommand os={id} /></Step>
                 {id === 'macos'
                   ? <Step title="Allow a closed lid" note="Asks for your password once."><CommandLine command="hexanova permit" /></Step>
                   : <Step title="Check this computer" note={id === 'windows' ? 'Reads your power plan. Needs no admin rights.' : 'Needs systemd-logind, which most desktops have.'}><CommandLine command="hexanova doctor" /></Step>}
@@ -73,7 +65,7 @@ export function Install() {
                 <p className="mt-0.5 max-w-[64ch] text-[0.9375rem] text-soft">Run these in order. The first one restores your settings and removes the hooks{id === 'macos' && ' and the sudo rule'}. The second removes the command.</p>
                 <div className="mt-4 grid gap-2 md:grid-cols-2">
                   <CommandLine command="hexanova uninstall" />
-                  <CommandLine command="npm uninstall -g @hexanova/cli" />
+                  <CommandLine command={forOs('npm uninstall -g @hexanova/cli', id)} />
                 </div>
               </div>
             </TabsContent>
