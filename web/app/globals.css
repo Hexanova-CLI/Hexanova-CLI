@@ -34,16 +34,12 @@
   --font-display: var(--font-dela), Impact, sans-serif;
   --font-sans: var(--font-rounded), system-ui, sans-serif;
   --font-mono: var(--font-code), ui-monospace, monospace;
-  --animate-accordion-down: accordion-down 240ms var(--pop);
-  --animate-accordion-up: accordion-up 180ms ease-in;
 
-  @keyframes accordion-down { from { height: 0 } to { height: var(--radix-accordion-content-height) } }
-  @keyframes accordion-up { from { height: var(--radix-accordion-content-height) } to { height: 0 } }
 }
 
 @layer base {
   * { border-color: var(--line); }
-  html { background: var(--paper); color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  html { background: var(--paper); color-scheme: light; scroll-behavior: smooth; scroll-padding-top: 8.5rem; }
   body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-weight: 500; line-height: 1.6; -webkit-font-smoothing: antialiased; }
   h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; text-wrap: balance; }
   h1 { font-size: clamp(2.1rem, 1.2rem + 3.9vw, 4.75rem); line-height: 1.08; }
@@ -108,6 +104,13 @@ html:not([data-active], :has(:target)) main > section:not(:first-child) { conten
 .btn:active { transform: translate(4px, 4px); --lift: 1px; }
 .btn--white { --fill: #fff; } .btn--ink { --fill: var(--ink); --btn-ink: #fff; } .btn--coral { --fill: var(--coral); } .btn--yellow { --fill: var(--yellow); } .btn--sky { --fill: var(--sky); }
 .on-dark { --shade: #0b0618; --ring: #fff; }
+}
+
+/* FAQ answers slide open. Browsers that cannot animate to "auto" just open them. */
+@media (prefers-reduced-motion: no-preference) {
+  .answer { interpolate-size: allow-keywords; }
+  .answer::details-content { height: 0; overflow: clip; transition: height 220ms ease-out, content-visibility 220ms allow-discrete; }
+  .answer[open]::details-content { height: auto; }
 }
 
 /* Scroll motion. No fill before the range starts, so text is fully visible wherever this is unsupported. */

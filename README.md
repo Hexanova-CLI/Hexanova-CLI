@@ -38,13 +38,15 @@ HEXANOVA holds a sleep lock while the agent works, even with the lid closed. Whe
 
 ## Install
 
-You need [Node.js](https://nodejs.org) 20 or newer and Git. HEXANOVA is not on npm yet, so install it from this repository:
+You need [Node.js](https://nodejs.org) 20 or newer. Install HEXANOVA from npm:
 
 ```sh
-npm install -g git+https://github.com/Hexanova-CLI/Hexanova-CLI.git
+npm install -g @hexanova/cli
 hexanova doctor
 hexanova setup claude-code
 ```
+
+With Git installed, you can also install straight from this repository: `npm install -g git+https://github.com/Hexanova-CLI/Hexanova-CLI.git`.
 
 `doctor` checks that your computer is supported. `setup` adds the Claude Code hooks; restart open sessions afterwards. On macOS, also run `hexanova permit` once. See [Permissions](#permissions).
 
@@ -69,7 +71,7 @@ Want to look around first? Set `HEXANOVA_DRY_RUN=1` to try everything without ch
 | `hexanova doctor` | Checks that this computer is supported |
 | `hexanova uninstall` | Restores settings, then removes hooks and saved state |
 
-To remove it completely, run `hexanova uninstall` first and `npm uninstall -g hexanova` second. In the other order, the hooks stay behind.
+To remove it completely, run `hexanova uninstall` first and `npm uninstall -g @hexanova/cli` second. In the other order, the hooks stay behind.
 
 ## How it works
 

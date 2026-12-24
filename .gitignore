@@ -8,3 +8,4 @@ next-env.d.ts
 web/art/
 .claude/
 .env*
+x-kit/

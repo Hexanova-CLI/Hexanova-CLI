@@ -1,7 +1,5 @@
-'use client';
-
 import { Art, Slash } from '@/components/paper';
-import { Accordion, AccordionItem } from '@/components/ui/accordion';
+import { AccordionItem } from '@/components/ui/accordion';
 
 const ITEMS: [string, string][] = [
   ['Why not just turn sleep off?', 'You can, and then you have to remember to turn it back on. HEXANOVA blocks sleep only while a task runs, and it has a battery limit and a time limit for the nights when something gets stuck.'],
@@ -16,13 +14,13 @@ const ITEMS: [string, string][] = [
 export function Faq() {
   return (
     <section id="faq" className="tone [--tone:0%_50%]"><div className="shell grid gap-10 py-24 lg:grid-cols-[1fr_1.7fr] lg:gap-16">
-      <div className="rise self-start lg:sticky lg:top-28">
+      <div className="rise self-start lg:sticky lg:top-40">
         <h2>Before you<br /><Slash>close the lid</Slash></h2>
         <Art name="faq" sizes="(max-width: 64rem) 50vw, 24rem" className="bob mt-6 w-52 lg:w-80" />
       </div>
-      <Accordion type="single" collapsible defaultValue="0">
-        {ITEMS.map(([question, answer], i) => <AccordionItem key={question} value={String(i)} question={question}>{answer}</AccordionItem>)}
-      </Accordion></div>
+      <div>
+        {ITEMS.map(([question, answer], i) => <AccordionItem key={question} open={i === 0} question={question}>{answer}</AccordionItem>)}
+      </div></div>
     </section>
   );
 }

@@ -6,13 +6,9 @@ export const repoUrl = process.env.NEXT_PUBLIC_REPO_URL || null;
 const npmPublished = process.env.NEXT_PUBLIC_NPM_PUBLISHED === 'true';
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || null;
 
-/** Launch facts. This site is the only place that publishes them, so leave them empty until they are real. */
-export const contractAddress = process.env.NEXT_PUBLIC_CONTRACT_ADDRESS || null;
-export const xUrl = process.env.NEXT_PUBLIC_X_URL || null;
-
 /** The install command that works today, or null when there is none to show. */
 export const installCommand = npmPublished
-  ? 'npm install -g hexanova'
+  ? 'npm install -g @hexanova/cli'
   : repoUrl
     ? `npm install -g git+${repoUrl}.git`
     : null;

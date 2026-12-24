@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { LinkStrip } from '@/components/official-links';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
@@ -30,19 +31,20 @@ export function SiteHeader() {
   return (
     <header className="on-dark sticky top-0 z-40 bg-foreground text-white lg:bg-transparent">
       <div aria-hidden="true" className="progress absolute inset-x-0 top-0 z-10 h-1.5 bg-lime" />
-      <div className="mx-auto flex h-18 max-w-[90rem] items-center justify-between gap-4 px-6">
-        <a href="#main" className="bar flex min-h-12 items-center gap-2.5 font-display text-lg lg:px-4"><Mark />HEXANOVA</a>
+      <LinkStrip />
+      <div className="mx-auto flex h-18 max-w-[90rem] items-center justify-between gap-4 px-6 max-[23rem]:gap-2 max-[23rem]:px-3">
+        <a href="#main" className="bar flex min-h-12 items-center gap-2.5 font-display text-lg max-[23rem]:gap-1.5 lg:px-4"><Mark />HEXANOVA</a>
         <nav
           id="site-nav"
           aria-label="Main"
-          className={cn('bar lg:static lg:flex lg:flex-row lg:px-3', open ? 'absolute inset-x-0 top-18 flex flex-col border-t-2 border-white/20 bg-foreground p-4 lg:bg-transparent lg:p-0' : 'hidden')}
+          className={cn('bar lg:static lg:flex lg:flex-row lg:px-3', open ? 'max-lg:absolute! inset-x-0 top-full flex flex-col border-t-2 border-white/20 bg-foreground p-4 lg:bg-transparent lg:p-0' : 'hidden')}
         >
           {NAV.map(([label, href]) => (
             <a key={href} href={href} onClick={() => setOpen(false)} className="navlink flex min-h-12 items-center px-4 font-extrabold">{label}</a>
           ))}
         </nav>
-        <div className="flex items-center gap-4">
-          <Button asChild className="min-h-11 px-5"><a href="#install">Install</a></Button>
+        <div className="flex items-center gap-4 max-[23rem]:gap-2">
+          <Button asChild className="min-h-11 px-5 max-[23rem]:px-3"><a href="#install">Install</a></Button>
           <Button variant="outline" className="min-h-11 w-11 px-0 lg:hidden" aria-expanded={open} aria-controls="site-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
             {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </Button>

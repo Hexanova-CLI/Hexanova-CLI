@@ -73,7 +73,7 @@ export function Install() {
                 <p className="mt-0.5 max-w-[64ch] text-[0.9375rem] text-soft">Run these in order. The first one restores your settings and removes the hooks{id === 'macos' && ' and the sudo rule'}. The second removes the command.</p>
                 <div className="mt-4 grid gap-2 md:grid-cols-2">
                   <CommandLine command="hexanova uninstall" />
-                  <CommandLine command="npm uninstall -g hexanova" />
+                  <CommandLine command="npm uninstall -g @hexanova/cli" />
                 </div>
               </div>
             </TabsContent>

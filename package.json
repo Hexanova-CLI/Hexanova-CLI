@@ -1,5 +1,5 @@
 {
-  "name": "hexanova",
+  "name": "@hexanova/cli",
   "version": "0.1.0",
   "description": "Close the lid. Your agent keeps working. Holds a sleep lock while an AI coding agent works, then puts your power settings back.",
   "type": "module",
@@ -11,5 +11,6 @@
   "homepage": "https://hexanova.cloud",
   "repository": { "type": "git", "url": "git+https://github.com/Hexanova-CLI/Hexanova-CLI.git" },
   "bugs": "https://github.com/Hexanova-CLI/Hexanova-CLI/issues",
-  "license": "MIT"
+  "license": "MIT",
+  "publishConfig": { "access": "public" }
 }

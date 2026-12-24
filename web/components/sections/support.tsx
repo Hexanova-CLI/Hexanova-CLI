@@ -34,7 +34,7 @@ function Rows({ heading, rows }: { heading: string; rows: SupportRow[] }) {
 export function Support() {
   return (
     <section id="support" className="tone"><div className="shell grid gap-12 py-24 lg:grid-cols-[21rem_1fr]">
-      <div className="rise lg:sticky lg:top-28 lg:self-start">
+      <div className="rise lg:sticky lg:top-40 lg:self-start">
         <h2>What works, and <Slash>how sure</Slash> we are</h2>
         <dl className="mt-8 grid gap-4">
           {(Object.keys(MEANING) as Status[]).map((s) => (

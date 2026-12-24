@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HEXANOVA admin</title>
+<link rel="icon" href="/admin/icon.svg">
+<link rel="stylesheet" href="/admin/style.css">
+<script type="module" src="/admin/app.js"></script>
+</head>
+<body>
+<header><img src="/admin/icon.svg" alt="" width="36" height="36"><strong>HEXANOVA admin</strong><a href="/" id="view">View website</a><button type="button" id="logout" class="bare" hidden>Sign out</button></header>
+<main>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+
+  <form id="login" hidden novalidate>
+    <h1>Sign in</h1>
+    <input type="text" name="username" value="admin" autocomplete="username" hidden>
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="login-error">
+    <p class="error" id="login-error" role="alert"></p>
+    <button>Sign in</button>
+  </form>
+
+  <div id="panel" hidden>
+    <p id="temporary" class="warn" hidden><b>You are using a temporary password.</b> <a href="#change">Change it below</a> before you share the website.</p>
+    <form id="site" novalidate>
+      <h1>Official links</h1>
+      <p>What you publish here shows up in the Official links box at the bottom of the website right away. Leave a field empty to show “Not published yet”.</p>
+
+      <label for="contractAddress">Contract address</label>
+      <input id="contractAddress" name="contractAddress" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="0x…" aria-describedby="contractAddress-error">
+      <p class="error" id="contractAddress-error" role="alert"></p>
+
+      <label for="x">X account</label>
+      <input id="x" name="x" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@name or https://x.com/name" aria-describedby="x-error">
+      <p class="error" id="x-error" role="alert"></p>
+
+      <label class="check"><input type="checkbox" id="launched" name="launched" aria-describedby="launched-error"> The token has launched on Robinhood Chain</label>
+      <p class="error" id="launched-error" role="alert"></p>
+
+      <button id="review">Review changes</button>
+      <p id="site-status" role="status"></p>
+    </form>
+
+    <section id="confirm" tabindex="-1" aria-labelledby="confirm-title" hidden>
+      <h2 id="confirm-title">Publish this?</h2>
+      <p>Everyone who opens the website will see it. Compare the contract address with your source, character by character.</p>
+      <dl>
+        <dt>Contract address</dt><dd class="mono" id="c-ca"></dd>
+        <dt>X account</dt><dd class="mono" id="c-x"></dd>
+        <dt>Status</dt><dd id="c-launched"></dd>
+      </dl>
+      <div class="row"><button type="button" id="publish">Publish</button><button type="button" id="back" class="plain">Go back</button></div>
+      <p class="error" id="confirm-error" role="alert"></p>
+    </section>
+
+    <form id="change" novalidate>
+      <h2>Change password</h2>
+      <input type="text" name="username" value="admin" autocomplete="username" hidden>
+      <label for="current">Current password</label>
+      <input id="current" name="current" type="password" autocomplete="current-password" aria-describedby="current-error">
+      <p class="error" id="current-error" role="alert"></p>
+      <label for="next">New password, at least 12 characters</label>
+      <input id="next" name="next" type="password" autocomplete="new-password" aria-describedby="next-error">
+      <p class="error" id="next-error" role="alert"></p>
+      <button class="plain">Change password</button>
+      <p id="change-status" role="status"></p>
+    </form>
+  </div>
+</main>
+</body>
+</html>

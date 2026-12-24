@@ -147,7 +147,7 @@ async function uninstall() {
   for (const name of ['sessions', 'config.json', 'events.log', 'guard.json', 'restore.json'])
     fs.rmSync(path.join(HOME, name), { recursive: true, force: true });
   try { fs.rmdirSync(HOME); } catch {} // Leave the folder if it holds anything that is not ours.
-  say('Hooks and saved state removed. To remove the command itself, run: npm uninstall -g hexanova');
+  say('Hooks and saved state removed. To remove the command itself, run: npm uninstall -g @hexanova/cli');
 }
 
 function config([key, value]) {

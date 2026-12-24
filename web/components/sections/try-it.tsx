@@ -58,7 +58,7 @@ export function TryIt() {
         <div className="room__stage" onClick={() => dispatch('lid')}>
           <div aria-hidden="true">
             <div className="room__shot">
-              {FRAMES.filter((name) => near || name === FRAMES[0] || name === frame).map((name) => <Art key={name} name={name} sizes="(max-width: 64rem) 150vw, 100vw" className={cn('room__frame', name === frame && 'room__frame--on')} />)}
+              {FRAMES.filter((name) => near || name === FRAMES[0] || name === frame).map((name) => <Art key={name} name={name} sizes="100vw" className={cn('room__frame', name === frame && 'room__frame--on')} />)}
               <Motes n={16} className="room__motes" />
             </div>
             {sound && <div key={frame} className="impact"><FocusLines /><span className="sfx">{sound}</span></div>}

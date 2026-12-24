@@ -1,5 +1,6 @@
 import { InstallCommand } from '@/components/install-command';
 import { Art, Slash } from '@/components/paper';
+import { OfficialLinks } from '@/components/official-links';
 import { RepoLink } from '@/components/repo-link';
 import { Faq } from '@/components/sections/faq';
 import { Hero } from '@/components/sections/hero';
@@ -11,7 +12,6 @@ import { Safety } from '@/components/sections/safety';
 import { Support } from '@/components/sections/support';
 import { TryIt } from '@/components/sections/try-it';
 import { Mark, SiteHeader } from '@/components/site-header';
-import { contractAddress, xUrl } from '@/lib/site';
 
 const FOOTER = [['Try it', '#try-it'], ['How it works', '#how-it-works'], ['Safety', '#safety'], ['Install', '#install'], ['Support', '#support'], ['FAQ', '#faq']];
 
@@ -52,13 +52,7 @@ export default function Page() {
         <section id="official" aria-labelledby="official-title" className="shell pb-14">
           <div className="border-3 border-lime p-5 sm:p-7">
             <h2 id="official-title" className="font-display text-xl sm:text-2xl">Official links</h2>
-            <p className="mt-2 max-w-[62ch] text-[#d8cff2]">HEXANOVA is planned to launch on Robinhood Chain. It has not launched yet. This page is the only place that publishes the contract address and the X account, so treat any other source as fake.</p>
-            <dl className="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-[auto_1fr]">
-              <dt className="font-bold">Contract address</dt>
-              <dd className="font-mono break-all text-lime">{contractAddress ?? 'Not published yet'}</dd>
-              <dt className="font-bold">X account</dt>
-              <dd className="font-mono break-all text-lime">{xUrl ? <a href={xUrl} className="underline underline-offset-4">{xUrl}</a> : 'Not published yet'}</dd>
-            </dl>
+            <OfficialLinks />
             <p className="mt-5 text-sm text-[#d8cff2]">The command-line tool is free and needs no wallet or token. Not financial advice. Not affiliated with Robinhood.</p>
           </div>
         </section>

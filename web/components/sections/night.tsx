@@ -94,8 +94,8 @@ export function Night() {
     >
       <div aria-hidden="true">
         <div ref={layer.back} className="night__back">
-          <Art name="sky-night" sizes="(max-width: 48rem) 220vw, 110vw" className="cover" />
-          <div ref={layer.dawn} className="absolute inset-0">{near && <Art name="sky-dawn" sizes="(max-width: 48rem) 220vw, 110vw" className="cover" />}</div>
+          <Art name="sky-night" sizes="(max-width: 48rem) 100vw, 110vw" className="cover" />
+          <div ref={layer.dawn} className="absolute inset-0">{near && <Art name="sky-dawn" sizes="(max-width: 48rem) 100vw, 110vw" className="cover" />}</div>
         </div>
         <div ref={layer.stars} className="absolute inset-0">
           {TWINKLES}

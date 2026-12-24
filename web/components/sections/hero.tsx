@@ -69,13 +69,13 @@ export function Hero() {
       }}
     >
       <div aria-hidden="true">
-        <div ref={back} className="hero__back"><Art name="hero-bg" sizes="(max-width: 48rem) 150vw, 110vw" eager className="cover" /></div>
+        <div ref={back} className="hero__back"><Art name="hero-bg" sizes="(max-width: 48rem) 100vw, 110vw" eager className="cover" /></div>
         <div className="hero__shade" />
         <Motes n={14} />
         <div ref={nova} className="hero__nova">
           <div className="hero__body">
-            <Art name="hero-nova" sizes="(max-width: 48rem) 74vw, 42rem" first className="w-full" />
-            {ready && <Art name="hero-blink" sizes="(max-width: 48rem) 74vw, 42rem" className="blink absolute inset-0 w-full" />}
+            <Art name="hero-nova" sizes="(max-width: 48rem) 66vw, 42rem" first className="w-full" />
+            {ready && <Art name="hero-blink" sizes="(max-width: 48rem) 66vw, 42rem" className="blink absolute inset-0 w-full" />}
           </div>
         </div>
         <div ref={desk} className="hero__desk">
