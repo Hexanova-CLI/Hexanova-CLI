@@ -4,6 +4,7 @@ import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { agents, findAgent } from './agents/index.js';
 import { ensureGuard, guardMain, recover, recoverInBackground, runningGuard, watchdogMain } from './guard.js';
+import { removeBlockedLauncher } from './launcher.js';
 import { SUDOERS, sudoersRule } from './platform/macos.js';
 import { createBackend } from './platform/index.js';
 import { findAgentPid } from './process.js';
@@ -185,6 +186,7 @@ function config([key, value]) {
 }
 
 export async function main([command, ...args]) {
+  if (!['hook', 'guard', 'watchdog'].includes(command)) removeBlockedLauncher();
   if (!command) {
     if (!(await openInterface('menu'))) say(HELP);
     return 0;

@@ -50,12 +50,13 @@ That opens the full-screen menu. **Start setup** checks your computer, lets you 
 <div align="center"><img src="assets/opening.gif" alt="The pixel-art opening of HEXANOVA: light draws a hexagon that becomes the helmet of a small night guard, a sleeping city appears, the guard dozes off on a closed laptop, and setup ends with a level-clear celebration." width="760"></div>
 
 > [!NOTE]
-> **Windows PowerShell says "running scripts is disabled on this system"?** PowerShell is blocking the `.ps1` launchers that npm uses. Add `.cmd` to both commands, or use Command Prompt:
+> **Windows PowerShell says "running scripts is disabled on this system"?** That is about `npm` itself, which PowerShell blocks by default. Type `npm.cmd` instead, or use Command Prompt:
 >
 > ```sh
 > npm.cmd install -g @hexanova/cli
-> hexanova.cmd
 > ```
+>
+> `hexanova` then works as usual. If PowerShell blocks it too, start it once as `hexanova.cmd`: it removes the blocked launcher, and `hexanova` works from then on.
 
 Prefer plain commands, or writing a script?
 
